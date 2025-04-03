@@ -1,0 +1,9 @@
+.skills {
+    padding: 112px 64px;
+}
+
+.skills__content {
+    display: flex;
+    flex-direction: row;
+    gap: 42px;
+}

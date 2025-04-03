@@ -1,0 +1,34 @@
+.about-me-img {
+    height: auto;
+    border-radius: 16px;
+}
+
+.about-me-buttons {
+    padding: 12px 24px;
+    gap: 16px;
+}
+
+.row-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+.about-me {
+    display: flex;
+    flex-direction: row;
+    padding: 112px 64px;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 240px;
+}
+
+.about-me-text {
+    gap: 32px;
+    align-items: start;
+    display: flex;
+    flex-direction: row;
+    flex-direction: column;
+    justify-content: center;
+    
+}
