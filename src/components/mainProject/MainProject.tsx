@@ -1,4 +1,5 @@
 import './MainProject.css'
+import recordumImage from '../../assets/images/Recordum.png';
 
 function MainProject() {
     const handleProjectClick = () => {
@@ -9,7 +10,7 @@ function MainProject() {
         <div id='main-project' className='main-project' onClick={handleProjectClick}>
             <div className='main-project__image-container'>
                 <img 
-                    src='src/assets/images/Recordum.png'
+                    src={recordumImage}
                     alt='Screenshot do projeto Fichix'
                     className='main-project__image'
                 />

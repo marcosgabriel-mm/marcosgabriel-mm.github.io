@@ -1,4 +1,5 @@
 import './AboutMe.css'
+import curriculo from '../../assets/documents/Currículo Marcos Gabriel.pdf';
 
 function AboutMe() {
   return (
@@ -6,9 +7,13 @@ function AboutMe() {
         <div className='about-me-text'>
             <h1>Sobre Mim</h1>
             <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum, commodi quam. Modi, cupiditate mollitia quia, minus laudantium repellendus repudiandae voluptatibus incidunt laborum obcaecati sit. Architecto eos eum dignissimos similique nulla.
-                Iusto ab, mollitia, ut adipisci commodi qui eveniet, quos magni facere obcaecati velit amet impedit praesentium architecto voluptas temporibus deleniti aliquam vero voluptates eaque culpa! Nostrum odio minima repellendus minus!
-                Iusto, et? Eum officia exercitationem iure numquam vel animi accusantium, perspiciatis dolorem molestiae? Hic quod suscipit nulla exercitationem rerum perferendis. Non quidem beatae at possimus ipsa accusantium adipisci autem molestiae!
+              Desenvolvedor especializado em back-end, sistemas embarcados e IoT, com foco na criação de soluções 
+              robustas e escaláveis. Apaixonado por arquitetura de software, APIs RESTful, microservices e 
+              bancos de dados relacionais e não-relacionais. Atualmente na Residência em Software da Iuul, aperfeiçoando competências em desenvolvimento com 
+              Node.js, Python, PostgreSQL e Docker, seguindo metodologias ágeis e padrões de código limpo.
+              Contribuo também em um projeto inovador de Internet of Underground Things (IoUT) para agricultura 
+              inteligente, implementando sensores RFID para monitoramento do solo. Esta solução otimiza recursos 
+              hídricos e aumenta significativamente a produtividade agrícola através de análise de dados.
             </p>
             <div className='row-buttons'>
                 <button 
@@ -16,7 +21,7 @@ function AboutMe() {
                   type='button'
                   onClick={() => {
                   const link = document.createElement('a');
-                  link.href = 'src/assets/documents/Currículo Marcos Gabriel.pdf'; 
+                  link.href = curriculo;
                   link.download = 'Marcos_Gabriel.pdf';
                   document.body.appendChild(link);
                   link.click();

@@ -1,8 +1,19 @@
 import { useEffect, useState } from 'react';
 import ProjectsData from '../../mocks/projects.json';
-
 import { Project } from '../../types/ProjectsTypes';
 import './Projects.css';
+
+import shopSphereImg from '../../assets/images/ShopSphere.png';
+import taskflowImg from '../../assets/images/Taskflow.png';
+import iuulImg from '../../assets/images/IUUL.png';
+import nlwImg from '../../assets/images/NLW.png';
+
+const projectImages = {
+    'src/assets/images/ShopSphere.png': shopSphereImg,
+    'src/assets/images/Taskflow.png': taskflowImg,
+    'src/assets/images/IUUL.png': iuulImg,
+    'src/assets/images/NLW.png': nlwImg,
+  };
 
 function Projects() {
 
@@ -29,9 +40,13 @@ function Projects() {
             </div>
             <div className='projects-list'>
                 {projects.map((project) => (
-                    <div className='card'>
+                    <div className='card' key={project.id}>
                         <div className='image-placeholder'>
-                            <img className='img-box' src={project.image} alt={project.title} />
+                            <img 
+                                className='img-box' 
+                                src={projectImages[project.image as keyof typeof projectImages]} 
+                                alt={project.title} 
+                            />
                         </div>
                         <div className='card-info'>
                             <div className='card-text'>

@@ -15,7 +15,9 @@ function Skills() {
         <div className="skills" id="skills">
             <div className="skills__introduction">
                 <h2>Minhas Habilidades</h2>
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sequi beatae maxime quisquam deserunt numquam blanditiis iste labore sed quae sint! Animi, natus maxime corrupti iusto nisi molestias earum nihil quasi. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti, consequatur tenetur accusantium dicta exercitationem aspernatur odio tempora mollitia placeat quos cupiditate et a molestias, sapiente voluptatem omnis soluta facere eligendi.</p>
+                <p>
+                    Aqui estão algumas das tecnologias e ferramentas com as quais tenho experiência. Estou sempre aprendendo e me atualizando para oferecer as melhores soluções.
+                </p>
             </div>
             <div className='skills__animation-container'>
                 <div className='skills__content'>

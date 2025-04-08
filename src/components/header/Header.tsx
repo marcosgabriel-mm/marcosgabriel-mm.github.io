@@ -1,5 +1,6 @@
 import './Header.css';
 import { useEffect, useState } from 'react';
+import headerVideo from '../../assets/videos/VID-20240901-WA0053.mp4';
 
 function Header() {
   const [text, setText] = useState('');
@@ -27,7 +28,7 @@ function Header() {
         loop
         muted
         playsInline
-        src='src/assets/videos/VID-20240901-WA0053.mp4'
+        src={headerVideo}
       />
       <div className='header-text'>
         <div className="welcome-container">
