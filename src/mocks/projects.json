@@ -1,26 +1,43 @@
-[
-    {
-        "id": 1,
-        "title": "ShopSphere",
-        "description": "ShopSphere é uma aplicação Backend que simula um e-commerce, onde é possível realizar ações como: criar, listar, atualizar e deletar produtos.",
-        "image": "https://i.imgur.com/HArYXU7.jpeg",
-        "tags": ["Node.js", "Express", "MongoDB", "Mongoose"],
-        "projectUrl": "url"
+{
+    "backend": {
+        "projects": [
+            {
+                "id": 1,
+                "title": "ShopSphere",
+                "description": "ShopSphere é uma aplicação Backend que simula um e-commerce, onde é possível realizar ações como: criar, listar, atualizar e deletar produtos.",
+                "image": "src/assets/images/ShopSphere.png",
+                "tags": ["Node.js", "Express", "MongoDB", "Mongoose"],
+                "projectUrl": "https://github.com/marcosgabriel-mm/ShopSphere"
+            },
+            {
+                "id": 2,
+                "title": "Taskflow",
+                "description": "Taskflow é uma API RESTful para gerenciar lembretes, com suporte à autenticação baseada em JSON Web Tokens (JWT). Cada usuário tem seus lembretes armazenados separadamente, garantindo privacidade e organização.",
+                "image": "src/assets/images/Taskflow.png",
+                "tags": ["Node.js", "Express", "PostgresSQL", "Sequelize"],
+                "projectUrl": "https://github.com/marcosgabriel-mm/Taskflow"
+            },
+            {   
+                "id": 3,
+                "title": "IULL",
+                "description": "IULL é uma API RESTful para gerenciar um sistema de biciletário inteligente, consumindo dados de uma API externa e permitindo o gerenciamento de bicicletas e usuários.",
+                "image": "src/assets/images/IUUL.png",
+                "tags": ["Node.js", "Express", "PostgresSQL", "Sequelize"],
+                "projectUrl": "https://github.com/marcosgabriel-mm/IULL-Backend"
+            },
+            {
+                "id": 4,
+                "title": "NWL",
+                "description": "NWL é uma aplicação backend que simula reservas de um evento. Tendo funcionalidade para checkin e checkout, além de permitir a criação de reservas.",
+                "image": "src/assets/images/NLW.png",
+                "tags": ["Flask", "PostgresSQL", "SQLAlchemy"],
+                "projectUrl": "https://github.com/marcosgabriel-mm/NLW"
+            }
+        ]
     },
-    {
-        "id": 2,
-        "title": "Remember",
-        "description": "Remember é uma aplicação Fullstack que simula um sistema de lembretes, onde é possível realizar ações como: criar, listar, atualizar e deletar lembretes.",
-        "image": "https://i.imgur.com/HArYXU7.jpeg",
-        "tags": ["React", "Node.js", "Express", "MongoDB"],
-        "projectUrl": "url"
-    },
-    {
-        "id": 3,
-        "title": "Garu",
-        "description": "Garu é uma aplicação Fullstack que simula um sistema de gerenciamento de tarefas, onde é possível realizar ações como: criar, listar, atualizar e deletar tarefas.",
-        "image":"https://i.imgur.com/HArYXU7.jpeg",
-        "tags": ["React", "Node.js", "Express", "MongoDB"],
-        "projectUrl": "url"
+    "frontend": {
+        "projects": [
+
+        ]
     }
-]
+}

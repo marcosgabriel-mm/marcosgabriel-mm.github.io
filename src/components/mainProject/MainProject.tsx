@@ -9,8 +9,8 @@ function MainProject() {
         <div id='main-project' className='main-project' onClick={handleProjectClick}>
             <div className='main-project__image-container'>
                 <img 
-                    src='https://avatars.githubusercontent.com/u/87018862?v=4' 
-                    alt='Screenshot do projeto Fichix' 
+                    src='src/assets/images/Recordum.png'
+                    alt='Screenshot do projeto Fichix'
                     className='main-project__image'
                 />
                 <div className='main-project__overlay'></div>
@@ -18,10 +18,9 @@ function MainProject() {
             
             <div className='main-project__content'>
                 <div className='main-project__text'>
-                    <h2>Fichix</h2>
+                    <h2>Recordum</h2>
                     <p className='main-project__description'>
-                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Natus, nobis? 
-                        Beatae laboriosam reprehenderit, ullam soluta illo necessitatibus nesciunt possimus.
+                        Recordum é um projeto no qual tem por objetivo facilitar a manuseio de fichas de RPG de mesa, tendo em vista modificações assíncronas e síncronas, facilitando assim a interação e controle pelo narrador (mestre).
                     </p>
                 </div>
                 <div className='tags'>
@@ -29,6 +28,8 @@ function MainProject() {
                     <span>Rest</span>
                     <span>PostgreSql</span>
                     <span>NodeJs</span>
+                    <span>React</span>
+                    <span>TypeScript</span>
                 </div>
                 {/* <button className='main-project__button'>Ver projeto</button> */}
             </div>

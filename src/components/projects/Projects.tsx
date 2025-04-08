@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import mockProjects from '../../mocks/projects.json';
+import ProjectsData from '../../mocks/projects.json';
 
 import { Project } from '../../types/ProjectsTypes';
 import './Projects.css';
@@ -7,22 +7,31 @@ import './Projects.css';
 function Projects() {
 
     const [projects, setProjects] = useState<Project[]>([]);
+    const [isActive, setIsActive] = useState(false);
 
     useEffect(() => {
-        setProjects(mockProjects);
-    }, []);
+        if (isActive) {
+            setProjects(ProjectsData.frontend.projects);
+        } else {
+            setProjects(ProjectsData.backend.projects);
+        }
+    }, [isActive]);
+
+    const toggleProjects = () => {
+        setIsActive(!isActive);
+    };
 
     return (
         <div id="projects" className="projects">
             <div className='introdution'>
-                <h1>My Projects</h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam harum sit ad quam commodi quaerat quo a qui, amet facilis repellat accusantium minima reprehenderit minus magni doloribus repellendus ea molestias. Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum necessitatibus in rerum distinctio, quo voluptatem vitae, accusantium rem asperiores voluptas, error dicta repudiandae facilis suscipit? Ex alias aspernatur ipsam blanditiis.</p>
+                <h1>Meus Projetos</h1>
+                <p>Apresento uma seleção dos meus projetos pessoais, abrangendo tanto desenvolvimento backend quanto frontend. Para explorar cada projeto em detalhes, utilize o botão "Ver Projeto" disponível nos respectivos cards. Para alternar entre o tipo de projeto clique em "Ver Projetos Frontend"</p>
             </div>
             <div className='projects-list'>
                 {projects.map((project) => (
                     <div className='card'>
                         <div className='image-placeholder'>
-                            <img className='img-box' src={project.image} alt="Projeto 1" />
+                            <img className='img-box' src={project.image} alt={project.title} />
                         </div>
                         <div className='card-info'>
                             <div className='card-text'>
@@ -44,6 +53,14 @@ function Projects() {
                         </div>
                     </div>
                 ))}
+            </div>
+            <div className='projects-toggle'>
+                <button 
+                    className={`toggle-button ${isActive ? 'active' : ''}`} 
+                    onClick={toggleProjects}
+                >
+                    {isActive ? 'Ver Projetos Backend' : 'Ver Projetos Frontend'}
+                </button>
             </div>
         </div>
     );

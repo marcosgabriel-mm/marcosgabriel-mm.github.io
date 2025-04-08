@@ -1,6 +1,24 @@
 import './Header.css';
+import { useEffect, useState } from 'react';
 
 function Header() {
+  const [text, setText] = useState('');
+  const fullText = "Desenvolvedor Full Stack";
+  
+  useEffect(() => {
+    let index = 0;
+    const timer = setInterval(() => {
+      if (index < fullText.length) {
+        setText(prevText => prevText + fullText[index]);
+        index++;
+      } else {
+        clearInterval(timer);
+      }
+    }, 100);
+    
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <header id='home'>
       <video 
@@ -9,12 +27,17 @@ function Header() {
         loop
         muted
         playsInline
-        src='https://res.cloudinary.com/djksghat4/video/upload/v1633660004/Portfolio/BackgroundVideo'
-        // src='src/assets/VID-20240901-WA0053.mp4'
+        src='src/assets/videos/VID-20240901-WA0053.mp4'
       />
       <div className='header-text'>
-        <h1>Hello, My Name is Marcos Gabriel</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate dolorem architecto dignissimos omnis voluptatibus adipisci. Error quod ea repellat! Doloremque nostrum modi quibusdam maxime odio, accusamus maiores eos vitae exercitationem?</p>
+        <div className="welcome-container">
+          <h1 className="welcome-title">Bem-vindo! <span className="emoji-wave">👋</span></h1>
+          <p className="typing-animation">{text}<span className="cursor">|</span></p>
+          <div className="header-buttons">
+            <a href="#projects" className="header-button">Ver Projetos</a>
+            <a href="#contact" className="header-button outline">Contato</a>
+          </div>
+        </div>
       </div>
     </header>
   );
