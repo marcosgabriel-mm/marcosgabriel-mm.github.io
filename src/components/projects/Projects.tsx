@@ -3,6 +3,20 @@ import ProjectsData from '../../mocks/projects.json';
 import { Project } from '../../types/ProjectsTypes';
 import './Projects.css';
 
+import shopSphereImg from '../../assets/images/ShopSphere.png';
+import taskflowImg from '../../assets/images/Taskflow.png';
+import iuulImg from '../../assets/images/IUUL.png';
+import nlwImg from '../../assets/images/NLW.png';
+import rpgHub from '../../assets/images/RPGHub.png';
+
+const projectImages = {
+    'src/assets/images/ShopSphere.png': shopSphereImg,
+    'src/assets/images/Taskflow.png': taskflowImg,
+    'src/assets/images/IUUL.png': iuulImg,
+    'src/assets/images/NLW.png': nlwImg,
+    'src/assets/images/RPGHub.png': rpgHub,
+};
+
 function Projects() {
     const [allProjects, setAllProjects] = useState<Project[]>([]);
     const [displayedProjects, setDisplayedProjects] = useState<Project[]>([]);
@@ -44,7 +58,7 @@ function Projects() {
                         <div className='image-placeholder'>
                             <img 
                                 className='img-box' 
-                                src={project.image} 
+                                src={projectImages[project.image as keyof typeof projectImages]}
                                 alt={project.title} 
                             />
                         </div>
