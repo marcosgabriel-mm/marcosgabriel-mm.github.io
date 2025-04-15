@@ -8,9 +8,10 @@ function Header() {
   
   useEffect(() => {
     let index = 0;
+    setText('');
     const timer = setInterval(() => {
       if (index < fullText.length) {
-        setText(prevText => prevText + fullText[index]);
+        setText(fullText.substring(0, index + 1));
         index++;
       } else {
         clearInterval(timer);
@@ -36,7 +37,7 @@ function Header() {
           <p className="typing-animation">{text}<span className="cursor">|</span></p>
           <div className="header-buttons">
             <a href="#projects" className="header-button">Ver Projetos</a>
-            <a href="#contact" className="header-button outline">Contato</a>
+            <a href="#footer" className="header-button outline">Contato</a>
           </div>
         </div>
       </div>

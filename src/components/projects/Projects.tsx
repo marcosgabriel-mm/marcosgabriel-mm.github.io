@@ -3,34 +3,34 @@ import ProjectsData from '../../mocks/projects.json';
 import { Project } from '../../types/ProjectsTypes';
 import './Projects.css';
 
-import shopSphereImg from '../../assets/images/ShopSphere.png';
-import taskflowImg from '../../assets/images/Taskflow.png';
-import iuulImg from '../../assets/images/IUUL.png';
-import nlwImg from '../../assets/images/NLW.png';
-
-const projectImages = {
-    'src/assets/images/ShopSphere.png': shopSphereImg,
-    'src/assets/images/Taskflow.png': taskflowImg,
-    'src/assets/images/IUUL.png': iuulImg,
-    'src/assets/images/NLW.png': nlwImg,
-  };
-
 function Projects() {
-
-    const [projects, setProjects] = useState<Project[]>([]);
+    const [allProjects, setAllProjects] = useState<Project[]>([]);
+    const [displayedProjects, setDisplayedProjects] = useState<Project[]>([]);
     const [isActive, setIsActive] = useState(false);
-
+    const [visibleCount, setVisibleCount] = useState(3);
+    
     useEffect(() => {
         if (isActive) {
-            setProjects(ProjectsData.frontend.projects);
+            setAllProjects(ProjectsData.frontend.projects);
         } else {
-            setProjects(ProjectsData.backend.projects);
+            setAllProjects(ProjectsData.backend.projects);
         }
     }, [isActive]);
 
+    useEffect(() => {
+        setDisplayedProjects(allProjects.slice(0, visibleCount));
+    }, [allProjects, visibleCount]);
+
     const toggleProjects = () => {
         setIsActive(!isActive);
+        setVisibleCount(3);
     };
+
+    const showMoreProjects = () => {
+        setVisibleCount(prevCount => Math.min(prevCount + 3, allProjects.length));
+    };
+
+    const hasMoreProjectsToShow = displayedProjects.length < allProjects.length;
 
     return (
         <div id="projects" className="projects">
@@ -39,12 +39,12 @@ function Projects() {
                 <p>Apresento uma seleção dos meus projetos pessoais, abrangendo tanto desenvolvimento backend quanto frontend. Para explorar cada projeto em detalhes, utilize o botão "Ver Projeto" disponível nos respectivos cards. Para alternar entre o tipo de projeto clique em "Ver Projetos Frontend"</p>
             </div>
             <div className='projects-list'>
-                {projects.map((project) => (
+                {displayedProjects.map((project) => (
                     <div className='card' key={project.id}>
                         <div className='image-placeholder'>
                             <img 
                                 className='img-box' 
-                                src={projectImages[project.image as keyof typeof projectImages]} 
+                                src={project.image} 
                                 alt={project.title} 
                             />
                         </div>
@@ -70,6 +70,14 @@ function Projects() {
                 ))}
             </div>
             <div className='projects-toggle'>
+                {hasMoreProjectsToShow && (
+                    <button
+                        className='show-more-button'
+                        onClick={showMoreProjects}
+                    >
+                        Mostrar Mais
+                    </button>
+                )}
                 <button 
                     className={`toggle-button ${isActive ? 'active' : ''}`} 
                     onClick={toggleProjects}

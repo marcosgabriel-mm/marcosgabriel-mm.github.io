@@ -6,15 +6,22 @@ function AboutMe() {
     <div id='about' className="about-me">
         <div className='about-me-text'>
             <h1>Sobre Mim</h1>
-            <p>
-              Desenvolvedor especializado em back-end, sistemas embarcados e IoT, com foco na criação de soluções 
-              robustas e escaláveis. Apaixonado por arquitetura de software, APIs RESTful, microservices e 
-              bancos de dados relacionais e não-relacionais. Atualmente na Residência em Software da Iuul, aperfeiçoando competências em desenvolvimento com 
-              Node.js, Python, PostgreSQL e Docker, seguindo metodologias ágeis e padrões de código limpo.
-              Contribuo também em um projeto inovador de Internet of Underground Things (IoUT) para agricultura 
-              inteligente, implementando sensores RFID para monitoramento do solo. Esta solução otimiza recursos 
-              hídricos e aumenta significativamente a produtividade agrícola através de análise de dados.
-            </p>
+              <div>
+                <p>
+                  Desenvolvedor especializado em back-end, sistemas embarcados e IoT, com foco na criação de soluções 
+                  robustas e escaláveis. Apaixonado por arquitetura de software, APIs RESTful, microservices e 
+                  bancos de dados relacionais e não-relacionais.
+                </p>
+                <p>
+                  Atualmente na Residência em Software da Iuul, aperfeiçoando competências em desenvolvimento com 
+                  Node.js, Python, PostgreSQL e Docker, seguindo metodologias ágeis e padrões de código limpo. <br /><br />
+                </p>
+                <p>
+                  Contribuo também em um projeto inovador de Internet of Underground Things (IoUT) para agricultura 
+                  inteligente, implementando sensores RFID para monitoramento do solo. Esta solução otimiza recursos 
+                  hídricos e aumenta significativamente a produtividade agrícola através de análise de dados.
+                </p>
+              </div>
             <div className='row-buttons'>
                 <button 
                   className='about-me-buttons' 

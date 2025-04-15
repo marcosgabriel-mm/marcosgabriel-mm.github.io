@@ -37,7 +37,14 @@
     },
     "frontend": {
         "projects": [
-
+            {
+                "id": 1,
+                "title": "RPGHub",
+                "description": "Esse é uma aplicação movel que permite a criação de personagens de RPG de mesa, permitindo que coloque fotos e facilite gerencias fichas de RPG de D&D.",
+                "image": "src/assets/images/RPGHub.png",
+                "tags": ["Flutter", "Dart"],
+                "projectUrl": "https://github.com/marcosgabriel-mm/projeto_d20"
+            }
         ]
     }
 }
