@@ -89,3 +89,10 @@
         transform: translateX(-50%); /* Move o conteúdo para a esquerda */
     }
 }
+
+@media (max-width: 1000px) {
+    .skills__introduction p {
+        width: 100%;
+
+    }
+}

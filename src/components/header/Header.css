@@ -46,9 +46,6 @@ header > * {
     color: white;
 }
 
-
-/* Adicione estes estilos ao seu Header.css existente */
-
 .header-text {
     display: flex;
     justify-content: center;
@@ -168,3 +165,19 @@ header > * {
     from, to { opacity: 1; }
     50% { opacity: 0; }
 }
+
+@media (max-width: 500px) {
+    .header-button.outline {
+        align-items: center;
+        display: flex;
+    }
+
+    .header-button {
+        align-items: center;
+        display: flex;
+    }
+
+    .typing-animation {
+        padding-top: 24px;
+    }
+} 

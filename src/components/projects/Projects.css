@@ -101,3 +101,14 @@
     flex-direction: row;
     gap: 24px;
 }
+
+@media (max-width: 1000px) {
+    .projects-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .introdution p {
+        width: 100%;
+    }
+}

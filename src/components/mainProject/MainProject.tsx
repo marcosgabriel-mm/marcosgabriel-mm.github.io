@@ -3,7 +3,7 @@ import recordumImage from '../../assets/images/Recordum.png';
 
 function MainProject() {
     const handleProjectClick = () => {
-        window.open('https://github.com/seu-usuario/fichix', '_blank');
+        window.open('https://github.com/Seloft', '_blank');
     };
 
     return (
