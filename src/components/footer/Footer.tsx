@@ -41,7 +41,7 @@ function Footer() {
         </div>
         <div className="footer__copyright">
           <hr />
-          <p>© 2023 All rights reserved.</p>
+          <p>© 2025 All rights reserved.</p>
         </div>
     </footer>
   );
