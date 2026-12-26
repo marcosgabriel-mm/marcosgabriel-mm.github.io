@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-26T21:29:32.060Z",
+  "geradoEm": "2026-12-26T22:15:08.823Z",
   "projetos": [
     {
       "id": "selderom-wiki",
@@ -214,9 +214,9 @@
         "Three.js"
       ],
       "icone": "console",
-      "commits": 10,
+      "commits": 12,
       "criado": "2025-04-03",
-      "atualizado": "2025-04-29",
+      "atualizado": "2026-12-26",
       "url": "https://github.com/marcosgabriel-mm/marcosgabriel-mm.github.io",
       "site": "https://marcosgabriel-mm.github.io/"
     },

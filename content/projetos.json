@@ -1,5 +1,6 @@
 {
   "dono": "marcosgabriel-mm",
+  "ignorar": ["marcosgabriel-mm/marcosgabriel-mm"],
   "projetos": [
     { "id": "selderom-wiki", "nome": "Selderom Wiki", "repos": ["marcosgabriel-mm/selderom-wiki"], "contar": "todos", "icone": "livro", "site": "https://selderom-wiki.vercel.app",
       "stack": ["TypeScript", "React", "Three.js", "GSAP"],
@@ -34,7 +35,7 @@
     { "id": "retail-connect-api", "nome": "Retail Connect", "repos": ["marcosgabriel-mm/retail-connect-api"], "contar": "todos", "icone": "loja",
       "stack": ["Python", "FastAPI"],
       "desc": { "pt": "API para redes de mercado que liga usuários, lojas e produtos, com foco no controle de estoque.", "en": "An API for grocery chains that connects users, stores and products, focused on inventory control." } },
-    { "id": "portfolio", "nome": "Este portfólio", "nomeEn": "This portfolio", "repos": ["marcosgabriel-mm/marcosgabriel-mm.github.io"], "contar": "todos", "icone": "console", "site": "https://marcosgabriel-mm.github.io/",
+    { "id": "portfolio", "nome": "Este portfólio", "nomeEn": "This portfolio", "repos": ["marcosgabriel-mm/marcosgabriel-mm.github.io"], "contar": "autor", "icone": "console", "site": "https://marcosgabriel-mm.github.io/",
       "stack": ["TypeScript", "React", "Three.js"],
       "desc": { "pt": "O site em que você está. A altura das torres vem dos commits de cada projeto no GitHub.", "en": "The site you are on. The height of each tower comes from that project's commits on GitHub." } },
     { "id": "armaz", "nome": "Armaz", "repos": ["marcosgabriel-mm/armaz"], "contar": "todos", "icone": "caixa",

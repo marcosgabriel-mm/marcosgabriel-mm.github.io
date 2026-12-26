@@ -27,6 +27,15 @@ npm run projetos   # lê os commits do GitHub de novo
 
 Em `content/projetos.json`, `"contar": "autor"` conta só os commits do dono da conta (projetos em grupo e forks), e `"todos"` conta todos. Depois de mudar esse arquivo, rode `npm run projetos`.
 
+## Projetos novos
+
+Repositório público novo da conta entra sozinho na segunda-feira seguinte, ou no próximo push na `main`. Forks e repositórios privados ficam de fora. A descrição, as linguagens e o site vêm do GitHub: preencha a descrição do repositório para o projeto não aparecer só como "Projeto em Python.".
+
+- **Texto melhor, em duas línguas e com outro ícone:** adicione o projeto em `content/projetos.json`. O que está lá vale mais que o do GitHub.
+- **Esconder um projeto:** ponha `dono/repositorio` na lista `ignorar` do mesmo arquivo.
+- **Repositório de outra conta ou organização:** só entra pelo `content/projetos.json`.
+- **Projeto que virou privado ou foi apagado:** sai do site na próxima atualização.
+
 ## Como está montado
 
 - `src/cena/motor.ts`: um canvas só. A imagem segue a ordem do console: cena, mistura com o quadro anterior, névoa e luzes, vidro que refrata a tela, desfoque e fade.
@@ -45,6 +54,8 @@ node scripts/dev/som.mjs                            # mede os sons recriados
 ## Publicação
 
 O push na `main` publica no GitHub Pages. Toda segunda-feira o site é gerado de novo, para as torres acompanharem os commits.
+
+Uma vez por mês o robô do GitHub grava os números lidos na `main`, porque o GitHub desliga o agendamento de repositório parado há 60 dias. Por isso, rode `git pull` antes de voltar a mexer no projeto.
 
 ## Se pedirem para tirar os sons originais
 

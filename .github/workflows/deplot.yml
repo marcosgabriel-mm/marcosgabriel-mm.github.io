@@ -10,14 +10,42 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  # O GitHub desliga o agendamento de repositório público que passa 60 dias parado.
+  # Uma vez por mês os números lidos voltam para o repositório, e isso conta como atividade.
+  numbers:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      DIAS: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+      - name: Setup Node
+        uses: actions/setup-node@v4.3.0
+        with:
+          node-version: 22
+      - name: Read commits from GitHub
+        run: node scripts/projetos.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the numbers once a month
+        run: |
+          idade=$(git show HEAD:src/dados/projetos.json | node -p 'Math.floor((Date.now() - Date.parse(JSON.parse(fs.readFileSync(0, "utf8")).geradoEm)) / 864e5)')
+          echo "Os números salvos têm $idade dias"
+          if [ "$idade" -lt "$DIAS" ] || git diff --quiet -- src/dados/projetos.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: atualiza os commits das torres' -- src/dados/projetos.json
+          git push
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -44,6 +72,9 @@ jobs:
           path: ./dist
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

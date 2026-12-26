@@ -20,6 +20,8 @@ export interface Projeto {
   /** página do código no GitHub */
   url: string;
   site?: string;
+  /** entrou sozinho, sem texto em content/projetos.json */
+  auto?: boolean;
 }
 
 export interface DadosProjetos {
