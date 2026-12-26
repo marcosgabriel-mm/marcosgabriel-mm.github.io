@@ -1,54 +1,56 @@
-# React + TypeScript + Vite
+# Portfólio no estilo do PlayStation 2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site pessoal de Marcos Gabriel, com a abertura, o menu e o cartão de memória do PS2 refeitos em Three.js.
 
-Currently, two official plugins are available:
+No console, as torres da abertura mostram quantas vezes cada jogo foi aberto. Aqui elas mostram os commits: a altura da torre principal vem do total de commits do projeto, e com 14, 24, 34, 44 e 54 commits ele ganha mais uma torre, até seis.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Rodar
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # contagem de commits e distribuição das torres
+npm run build      # gera dist/
+npm run projetos   # lê os commits do GitHub de novo
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run projetos` usa `GITHUB_TOKEN` ou `GH_TOKEN`, se existir. Sem token, o GitHub aceita 60 pedidos por hora.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Mudar o conteúdo
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+| O quê | Onde |
+|---|---|
+| Projetos: nome, descrição, stack, ícone | `content/projetos.json` |
+| Textos em português e inglês, habilidades, contatos | `src/telas/textos.ts` |
+| Ícones 3D | `src/cena/icones.ts` |
+| Currículo e foto | `public/` |
+
+Em `content/projetos.json`, `"contar": "autor"` conta só os commits do dono da conta (projetos em grupo e forks), e `"todos"` conta todos. Depois de mudar esse arquivo, rode `npm run projetos`.
+
+## Como está montado
+
+- `src/cena/motor.ts`: um canvas só. A imagem segue a ordem do console: cena, mistura com o quadro anterior, névoa e luzes, vidro que refrata a tela, desfoque e fade.
+- `src/cena/mundo-*.ts`: as torres, o relógio do menu (marca a hora de quem visita) e o cartão de memória.
+- `src/telas/`: a interface em HTML, com teclado, mouse, toque e controle de videogame.
+- `src/som/`: sons originais em `public/sons/` e a versão recriada em `sintese.ts`. Se um arquivo original faltar, o recriado toca no lugar.
+
+## Conferir
+
+```bash
+node scripts/dev/fluxo.mjs http://localhost:5173/   # percorre o site (com o npm run dev no ar)
+node scripts/dev/fps.mjs                            # mede os quadros do dist/
+node scripts/dev/som.mjs                            # mede os sons recriados
 ```
+
+## Publicação
+
+O push na `main` publica no GitHub Pages. Toda segunda-feira o site é gerado de novo, para as torres acompanharem os commits.
+
+## Se pedirem para tirar os sons originais
+
+Apague `public/sons/`. O site passa a usar os sons recriados sem nenhuma outra mudança.
+
+## Créditos
+
+- Regra das torres, câmera e ordem dos efeitos: notas do [PS2BootInspectionTool](https://github.com/NamasteJasutin/PS2BootInspectionTool) (MIT).
+- Homenagem de fã, sem ligação com a Sony. PlayStation é marca da Sony Interactive Entertainment, e os sons originais pertencem a ela.

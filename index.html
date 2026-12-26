@@ -1,26 +1,28 @@
-\portfolio\index.html -->
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfólio</title>
-    <script type="text/javascript">
-      (function(l) {
-        if (l.search[1] === '/' ) {
-          var decoded = l.search.slice(1).split('&').map(function(s) { 
-            return s.replace(/~and~/g, '&')
-          }).join('?');
-          window.history.replaceState(null, null,
-              l.pathname.slice(0, -1) + decoded + l.hash
-          );
-        }
-      }(window.location))
-    </script>
+    <link rel="icon" type="image/svg+xml" href="/icone.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Marcos Gabriel, desenvolvedor</title>
+    <meta name="description" content="Portfólio de Marcos Gabriel no estilo do menu do PlayStation 2: cada projeto é um grupo de torres, e a altura vem dos commits no GitHub." />
+    <meta property="og:title" content="Marcos Gabriel, desenvolvedor" />
+    <meta property="og:description" content="Cada projeto é um grupo de torres, e a altura vem dos commits no GitHub." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://marcosgabriel-mm.github.io/" />
+    <meta property="og:image" content="https://marcosgabriel-mm.github.io/capa.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="color: #fff; font: 18px sans-serif; padding: 32px">
+        Marcos Gabriel, desenvolvedor. Este site precisa de JavaScript. Os projetos estão em
+        <a style="color: #62c6ff" href="https://github.com/marcosgabriel-mm">github.com/marcosgabriel-mm</a>
+        e o <a style="color: #62c6ff" href="/curriculo-marcos-gabriel.pdf">currículo está aqui</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

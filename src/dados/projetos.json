@@ -1,0 +1,313 @@
+{
+  "geradoEm": "2026-12-26T21:29:32.060Z",
+  "projetos": [
+    {
+      "id": "selderom-wiki",
+      "nome": "Selderom Wiki",
+      "desc": {
+        "pt": "Wiki viva da minha campanha de RPG: personagens, linha do tempo, mapa 3D, grafo de notas e lugares em que se entra, tudo com efeitos WebGL que respondem ao mouse.",
+        "en": "A living wiki for my tabletop RPG campaign: characters, timeline, 3D map, note graph and places you can walk into, all with WebGL effects that react to the mouse."
+      },
+      "stack": [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "GSAP"
+      ],
+      "icone": "livro",
+      "commits": 120,
+      "criado": "2026-12-01",
+      "atualizado": "2026-12-26",
+      "url": "https://github.com/marcosgabriel-mm/selderom-wiki",
+      "site": "https://selderom-wiki.vercel.app"
+    },
+    {
+      "id": "projeto-d20",
+      "nome": "Projeto D20",
+      "desc": {
+        "pt": "Aplicativo para mesas de RPG: organiza a ordem de iniciativa das batalhas e guarda as fichas dos personagens.",
+        "en": "A mobile app for tabletop RPG groups: it sorts the initiative order in battles and keeps the character sheets."
+      },
+      "stack": [
+        "Flutter",
+        "Dart"
+      ],
+      "icone": "d20",
+      "commits": 68,
+      "criado": "2023-11-26",
+      "atualizado": "2025-04-21",
+      "url": "https://github.com/marcosgabriel-mm/projeto_d20"
+    },
+    {
+      "id": "iull-backend",
+      "nome": "IULL Backend",
+      "desc": {
+        "pt": "Gestão de consultório médico pela linha de comando: cadastro de pacientes, agendamento de consultas e agenda por período. Feito na Residência em Software da Iuul.",
+        "en": "Medical office management from the command line: patient records, appointments and a schedule by period. Built during the Iuul software residency."
+      },
+      "stack": [
+        "Node.js",
+        "Sequelize",
+        "PostgreSQL"
+      ],
+      "icone": "cruz",
+      "commits": 26,
+      "criado": "2024-10-30",
+      "atualizado": "2025-04-08",
+      "url": "https://github.com/marcosgabriel-mm/IULL-Backend"
+    },
+    {
+      "id": "api-ufc",
+      "nome": "API UFC",
+      "desc": {
+        "pt": "API em equipe que recebe leituras de dispositivos, guarda no MongoDB e devolve os dados para quem pede.",
+        "en": "A team API that receives device readings, stores them in MongoDB and serves the data back on request."
+      },
+      "stack": [
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "icone": "nuvem",
+      "commits": 24,
+      "criado": "2023-03-30",
+      "atualizado": "2023-05-30",
+      "url": "https://github.com/marcosgabriel-mm/api-ufc"
+    },
+    {
+      "id": "clyvi",
+      "nome": "Clyvi",
+      "desc": {
+        "pt": "Sistema de música feito em dupla, com cliente e servidor em Python: criar conta, entrar e publicar músicas.",
+        "en": "A music system built in a pair, with client and server in Python: sign up, sign in and publish songs."
+      },
+      "stack": [
+        "Python",
+        "POO",
+        "Sockets"
+      ],
+      "icone": "nota",
+      "commits": 23,
+      "criado": "2023-04-17",
+      "atualizado": "2023-07-03",
+      "url": "https://github.com/marcosgabriel-mm/Clyvi"
+    },
+    {
+      "id": "eldoria",
+      "nome": "Eldoria",
+      "desc": {
+        "pt": "Painel de um servidor de Minecraft com mods: a API controla o servidor por RCON e conversa com o Modrinth, e a interface web fica por cima.",
+        "en": "A control panel for a modded Minecraft server: the API drives the server over RCON and talks to Modrinth, with a web interface on top."
+      },
+      "stack": [
+        "FastAPI",
+        "TypeScript",
+        "Docker",
+        "RCON"
+      ],
+      "icone": "bloco",
+      "commits": 21,
+      "criado": "2025-11-11",
+      "atualizado": "2025-12-18",
+      "url": "https://github.com/Seloft/eldoria-backend"
+    },
+    {
+      "id": "despesas-pessoais",
+      "nome": "Despesas Pessoais",
+      "desc": {
+        "pt": "Controle de gastos do dia a dia. Foi um dos meus primeiros aplicativos em Flutter.",
+        "en": "A daily expense tracker. It was one of my first Flutter apps."
+      },
+      "stack": [
+        "Flutter",
+        "Dart"
+      ],
+      "icone": "moeda",
+      "commits": 19,
+      "criado": "2022-08-18",
+      "atualizado": "2022-08-31",
+      "url": "https://github.com/marcosgabriel-mm/DespesasPessoais"
+    },
+    {
+      "id": "esp32-prism",
+      "nome": "ESP32 Prism",
+      "desc": {
+        "pt": "Firmware de ESP32 que lê etiquetas RFID, guarda as leituras em buffer e envia pela rede. O Wi-Fi é configurado por uma página do próprio aparelho.",
+        "en": "ESP32 firmware that reads RFID tags, buffers the readings and sends them over the network. Wi-Fi is set up from a page served by the device itself."
+      },
+      "stack": [
+        "C++",
+        "ESP-IDF",
+        "RFID"
+      ],
+      "icone": "chip",
+      "commits": 18,
+      "criado": "2024-08-01",
+      "atualizado": "2025-01-30",
+      "url": "https://github.com/marcosgabriel-mm/esp32-prism"
+    },
+    {
+      "id": "nlw",
+      "nome": "NLW Eventos",
+      "desc": {
+        "pt": "API de eventos com inscrição de participantes, controle de lotação, crachá e check-in.",
+        "en": "An events API with attendee registration, capacity control, badges and check-in."
+      },
+      "stack": [
+        "Python",
+        "Flask",
+        "SQLAlchemy"
+      ],
+      "icone": "cracha",
+      "commits": 16,
+      "criado": "2024-04-02",
+      "atualizado": "2025-04-08",
+      "url": "https://github.com/marcosgabriel-mm/NLW"
+    },
+    {
+      "id": "lora32-mqtt",
+      "nome": "LoRa32 MQTT",
+      "desc": {
+        "pt": "Rede de placas ESP32 que conversam por rádio LoRa: a principal recebe os dados das outras e publica por MQTT.",
+        "en": "A network of ESP32 boards talking over LoRa radio: the main one gathers data from the others and publishes it over MQTT."
+      },
+      "stack": [
+        "C++",
+        "ESP-IDF",
+        "LoRa",
+        "MQTT"
+      ],
+      "icone": "antena",
+      "commits": 15,
+      "criado": "2025-04-30",
+      "atualizado": "2025-11-19",
+      "url": "https://github.com/marcosgabriel-mm/lora32-mqtt"
+    },
+    {
+      "id": "retail-connect-api",
+      "nome": "Retail Connect",
+      "desc": {
+        "pt": "API para redes de mercado que liga usuários, lojas e produtos, com foco no controle de estoque.",
+        "en": "An API for grocery chains that connects users, stores and products, focused on inventory control."
+      },
+      "stack": [
+        "Python",
+        "FastAPI"
+      ],
+      "icone": "loja",
+      "commits": 13,
+      "criado": "2025-12-26",
+      "atualizado": "2025-12-27",
+      "url": "https://github.com/marcosgabriel-mm/retail-connect-api"
+    },
+    {
+      "id": "portfolio",
+      "nome": "Este portfólio",
+      "nomeEn": "This portfolio",
+      "desc": {
+        "pt": "O site em que você está. A altura das torres vem dos commits de cada projeto no GitHub.",
+        "en": "The site you are on. The height of each tower comes from that project's commits on GitHub."
+      },
+      "stack": [
+        "TypeScript",
+        "React",
+        "Three.js"
+      ],
+      "icone": "console",
+      "commits": 10,
+      "criado": "2025-04-03",
+      "atualizado": "2025-04-29",
+      "url": "https://github.com/marcosgabriel-mm/marcosgabriel-mm.github.io",
+      "site": "https://marcosgabriel-mm.github.io/"
+    },
+    {
+      "id": "armaz",
+      "nome": "Armaz",
+      "desc": {
+        "pt": "Módulo de Odoo para estoque: produtos, quantidades, localizações e valores, sem depender do inventário nativo.",
+        "en": "An Odoo module for stock: products, quantities, locations and values, independent from the native inventory app."
+      },
+      "stack": [
+        "Python",
+        "Odoo"
+      ],
+      "icone": "caixa",
+      "commits": 9,
+      "criado": "2025-12-30",
+      "atualizado": "2025-12-31",
+      "url": "https://github.com/marcosgabriel-mm/armaz"
+    },
+    {
+      "id": "prism-api",
+      "nome": "Prism API",
+      "desc": {
+        "pt": "Servidor que recebe e guarda os registros enviados pelo ESP32 Prism.",
+        "en": "The server that receives and stores the logs sent by ESP32 Prism."
+      },
+      "stack": [
+        "Node.js",
+        "Express"
+      ],
+      "icone": "prisma",
+      "commits": 6,
+      "criado": "2024-08-01",
+      "atualizado": "2024-11-06",
+      "url": "https://github.com/marcosgabriel-mm/prism-api"
+    },
+    {
+      "id": "taskflow",
+      "nome": "Taskflow",
+      "desc": {
+        "pt": "API de lembretes com autenticação JWT. Cada usuário só vê os próprios lembretes.",
+        "en": "A reminders API with JWT authentication. Each user only sees their own reminders."
+      },
+      "stack": [
+        "Node.js",
+        "Express",
+        "PostgreSQL"
+      ],
+      "icone": "visto",
+      "commits": 6,
+      "criado": "2024-12-14",
+      "atualizado": "2025-01-13",
+      "url": "https://github.com/marcosgabriel-mm/Taskflow"
+    },
+    {
+      "id": "warframe-list",
+      "nome": "Warframe To-Do",
+      "desc": {
+        "pt": "Lista de tarefas para Windows ligada à API do Warframe.",
+        "en": "A to-do list for Windows connected to the Warframe API."
+      },
+      "stack": [
+        "Electron",
+        "React",
+        "FastAPI",
+        "SQLite"
+      ],
+      "icone": "alvo",
+      "commits": 5,
+      "criado": "2026-05-04",
+      "atualizado": "2026-05-10",
+      "url": "https://github.com/marcosgabriel-mm/warframe-list"
+    },
+    {
+      "id": "shopsphere",
+      "nome": "ShopSphere",
+      "desc": {
+        "pt": "Back-end de loja virtual: criar, listar, atualizar e remover produtos.",
+        "en": "An online store back end: create, list, update and remove products."
+      },
+      "stack": [
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "icone": "carrinho",
+      "commits": 1,
+      "criado": "2025-02-20",
+      "atualizado": "2025-02-20",
+      "url": "https://github.com/marcosgabriel-mm/ShopSphere"
+    }
+  ]
+}
