@@ -9,6 +9,8 @@ const voltar = () => {
   som.efeito('voltar');
   useEstado.getState().ir('menu');
 };
+/** Em tela pequena os formatos de TV não valem (index.css), então a opção nem aparece. */
+const TELA_GRANDE = matchMedia('(min-width: 761px) and (min-height: 561px)');
 const proximo = <T,>(l: readonly T[], v: T, d: number) => l[(l.indexOf(v) + d + l.length) % l.length];
 
 export function Sobre() {
@@ -80,7 +82,7 @@ export function Config() {
   const linhas: { nome: string; valor: string; mudar: (d: number) => void }[] = [
     { nome: t.idioma, valor: t.nomeIdioma, mudar: () => e.ajustar({ idioma: e.idioma === 'pt' ? 'en' : 'pt' }) },
     { nome: t.som, valor: t.sons[e.som], mudar: (d) => e.ajustar({ som: proximo<ModoSom>(['original', 'recriado', 'mudo'], e.som, d) }) },
-    { nome: t.formato, valor: t.formatos[e.formato], mudar: (d) => e.ajustar({ formato: proximo<Formato>(['cheia', '16:9', '4:3'], e.formato, d) }) },
+    ...(TELA_GRANDE.matches ? [{ nome: t.formato, valor: t.formatos[e.formato], mudar: (d: number) => e.ajustar({ formato: proximo<Formato>(['cheia', '16:9', '4:3'], e.formato, d) }) }] : []),
     { nome: t.tv, valor: e.tv ? t.ligado : t.desligado, mudar: () => e.ajustar({ tv: !e.tv }) },
     { nome: t.rever, valor: t.reproduzir, mudar: () => e.ir('boot') },
   ];

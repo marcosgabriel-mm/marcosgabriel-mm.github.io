@@ -47,6 +47,7 @@ Repositório público novo da conta entra sozinho na segunda-feira seguinte, ou 
 
 ```bash
 node scripts/dev/fluxo.mjs http://localhost:5173/   # percorre o site (com o npm run dev no ar)
+node scripts/dev/toque.mjs http://localhost:5173/   # no celular, vê se todo botão recebe o toque
 node scripts/dev/fps.mjs                            # mede os quadros do dist/
 node scripts/dev/som.mjs                            # mede os sons recriados
 ```

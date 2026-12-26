@@ -141,6 +141,15 @@ const casos = {
     await p.waitForSelector('.navegador');
     await p.tap('.navegador li:nth-child(5) button');
     await espera(p, 'projeto');
+    // toque de verdade em cada item do menu e no botão de voltar
+    for (const [i, t] of ['navegador', 'torres', 'sobre', 'contato', 'config'].entries()) {
+      await p.evaluate(() => (location.hash = '#/menu'));
+      await espera(p, 'menu');
+      await p.tap(`.menu li:nth-child(${i + 1}) button`);
+      await espera(p, t);
+      await p.tap('.barra button:last-child');
+      await espera(p, 'menu');
+    }
     for (const h of ['menu', 'torres', 'sobre', 'contato', 'config', 'versao', 'projetos', 'projetos/eldoria']) {
       await p.evaluate((x) => (location.hash = `#/${x}`), h);
       await p.waitForTimeout(350);
@@ -155,7 +164,7 @@ const casos = {
 const res = await Promise.all(
   Object.entries(casos).map(async ([nome, f]) => {
     const cel = nome.startsWith('celular');
-    const c = await nav.newContext({ viewport: cel ? { width: 390, height: 844 } : { width: 1440, height: 810 }, hasTouch: cel, isMobile: cel, locale: 'pt-BR' });
+    const c = await nav.newContext({ viewport: cel ? { width: 390, height: 664 } : { width: 1440, height: 810 }, hasTouch: cel, isMobile: cel, locale: 'pt-BR' });
     const p = await c.newPage();
     const erros = [];
     p.on('pageerror', (e) => erros.push(e.message));

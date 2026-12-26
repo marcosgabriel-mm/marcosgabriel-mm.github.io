@@ -106,6 +106,7 @@ export function Torres({ motor }: Props) {
   const foco = useEstado((e) => e.foco);
   const { ir, focar } = useEstado.getState();
   const etiqueta = useRef<HTMLDivElement>(null);
+  const cabeca = useRef<HTMLElement>(null);
   const p = projetos[foco];
 
   useEffect(() => {
@@ -116,8 +117,11 @@ export function Torres({ motor }: Props) {
       const e = etiqueta.current;
       if (!e) return;
       const meio = e.firstElementChild!.clientWidth / 2 + 12;
-      const w = e.parentElement!.clientWidth;
-      e.style.transform = `translate(${Math.round(Math.min(w - meio, Math.max(meio, a.x)))}px, ${Math.round(Math.max(64, a.y))}px)`;
+      const { clientWidth: w, clientHeight: h } = e.parentElement!;
+      // em pé, o nome fica abaixo do texto do topo
+      const cab = cabeca.current!;
+      const topo = w < h * 0.9 ? cab.offsetTop + cab.offsetHeight + e.firstElementChild!.clientHeight + 12 : 64;
+      e.style.transform = `translate(${Math.round(Math.min(w - meio, Math.max(meio, a.x)))}px, ${Math.round(Math.max(topo, a.y))}px)`;
       e.style.opacity = '1';
     };
     return () => {
@@ -151,7 +155,7 @@ export function Torres({ motor }: Props) {
         else andar(i - foco);
       }}
     >
-      <header>
+      <header ref={cabeca}>
         <h1>{t.torres}</h1>
         <p>{t.regra}</p>
       </header>

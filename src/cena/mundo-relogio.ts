@@ -41,6 +41,9 @@ export class MundoRelogio implements Mundo {
   private fundo: ShaderMaterial;
   private luzes: Luzes;
   private aspecto = 1;
+  /** em pé: tamanho do relógio (1 = quase metade da altura) e onde fica o centro dele, a partir do topo */
+  private tamanho = 1;
+  private centro = 0.3;
   private pose = { ...POSES.menu };
   private rubro = 0;
   private olhar = new Vector3();
@@ -65,8 +68,12 @@ export class MundoRelogio implements Mundo {
     }
   }
 
-  redimensionar(aspecto: number) {
+  redimensionar(aspecto: number, _larg: number, alt: number) {
     this.aspecto = aspecto;
+    // o menu ocupa 5 linhas em cima do rodapé (index.css). O relógio cabe no que sobra
+    const livre = (alt - 84 - 5 * Math.min(56, Math.max(44, alt * 0.072))) / alt;
+    this.tamanho = Math.max(0.4, Math.min(1, (livre - 0.05) / 0.47, (0.92 * aspecto) / 0.47));
+    this.centro = livre / 2 + 0.01;
     this.camera.aspect = aspecto;
     this.camera.fov = aspecto < 0.9 ? 46 : 32;
     this.camera.updateProjectionMatrix();
@@ -96,9 +103,9 @@ export class MundoRelogio implements Mundo {
 
     // em pé, o relógio sobe e o texto fica embaixo
     const x = empe ? 0 : p.x;
-    const y = empe ? -11.5 : p.y;
     // tela mais quadrada precisa de distância para o anel não sair pela esquerda
-    const z = p.z * (empe ? 1.18 : Math.min(1.4, Math.max(1, 1.72 / this.aspecto)));
+    const z = p.z * (empe ? 1.18 / this.tamanho : Math.min(1.4, Math.max(1, 1.72 / this.aspecto)));
+    const y = empe ? (this.centro - 0.5) * 2 * Math.tan((23 * Math.PI) / 180) * z : p.y;
     this.camera.position.set(x + Math.sin(p.giro) * z + q.mouse.x * 1.3, y + q.mouse.y * 0.9, Math.cos(p.giro) * z);
     this.camera.lookAt(this.olhar.set(x, y, 0));
 
@@ -113,7 +120,7 @@ export class MundoRelogio implements Mundo {
     uf.uVermelho.value = this.rubro;
     uf.uSom.value = q.som;
     uf.uFoco.value.x += ((empe || q.tela === 'vermelha' ? 0.5 : 0.31) - uf.uFoco.value.x) * k;
-    uf.uFoco.value.y += ((empe && q.tela !== 'vermelha' ? 0.68 : 0.5) - uf.uFoco.value.y) * k;
+    uf.uFoco.value.y += ((empe && q.tela !== 'vermelha' ? 1 - this.centro : 0.5) - uf.uFoco.value.y) * k;
 
     this.luzes.u.uPeso.value = this.fogo * (0.9 + q.som * 0.5) * (1 - this.rubro);
     this.vidros.forEach((v, i) => {
